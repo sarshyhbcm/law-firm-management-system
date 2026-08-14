@@ -37,4 +37,4 @@ logging:
     console: '%d{yyyy-MM-dd} [%thread] %-5level %logger- %msg%n'
 #不需要token验证的请求，逗号分隔配置
 ignore:
-  url: /api/sysUser/login,/api/sysUser/getImage
+  url: /api/sysUser/login,/api/sysUser/getImage,/api/upload/uploadImage

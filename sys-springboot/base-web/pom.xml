@@ -57,6 +57,17 @@
             <artifactId>mybatis-spring</artifactId>
             <version>3.0.3</version>
         </dependency>
+        <!--mybatis-plus代码生成器(3.5.3+已从主包拆分为独立依赖)-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-generator</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
+        <!--freemarker模板引擎(生成器运行时需要)-->
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+        </dependency>
         <!--用于验证码转base64        -->
         <dependency>
             <groupId>commons-codec</groupId>

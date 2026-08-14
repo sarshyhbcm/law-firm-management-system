@@ -10,13 +10,13 @@
       <el-col :span="6">
         <div class="show-header" style="background: rgb(45, 183, 245)">
           <div class="show-num">0</div>
-          <div class="bottom-text">用户总数</div>
+          <div class="bottom-text">律师总数</div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="show-header" style="background: rgb(237, 64, 20)">
           <div class="show-num">0</div>
-          <div class="bottom-text">商品总数</div>
+          <div class="bottom-text">案件总数</div>
         </div>
       </el-col>
       <el-col :span="6">
@@ -52,7 +52,7 @@
       <el-card style="margin-left: 20px;flex: 1;">
         <template #header>
           <div class="card-header">
-            <span style="color: #000000; font-weight: 600; margin-bottom: 10px">最受欢迎</span>
+            <span style="color: #000000; font-weight: 600; margin-bottom: 10px">最受欢迎律师</span>
           </div>
         </template>
         <div ref="myChart2" :style="{ width: '400px', height: '300px' }"></div>

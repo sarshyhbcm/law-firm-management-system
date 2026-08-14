@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.nuc.web.lawyer.mapper.LawyerMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.edu.nuc.web.lawyer.entity.Lawyer">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="gender" property="gender" />
+        <result column="nation" property="nation" />
+        <result column="birth_date" property="birthDate" />
+        <result column="graduate_school" property="graduateSchool" />
+        <result column="major" property="major" />
+        <result column="education" property="education" />
+        <result column="political_status" property="politicalStatus" />
+        <result column="party_time" property="partyTime" />
+        <result column="id_card" property="idCard" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="address" property="address" />
+        <result column="practice_cert_no" property="practiceCertNo" />
+        <result column="qualification_get_date" property="qualificationGetDate" />
+        <result column="business_specialty" property="businessSpecialty" />
+        <result column="is_partner" property="isPartner" />
+        <result column="hire_date" property="hireDate" />
+        <result column="lawyer_type" property="lawyerType" />
+        <result column="part_time_company" property="partTimeCompany" />
+        <result column="is_cpc_or_committee" property="isCpcOrCommittee" />
+        <result column="award_record" property="awardRecord" />
+        <result column="punish_record" property="punishRecord" />
+        <result column="work_status" property="workStatus" />
+        <result column="remark" property="remark" />
+        <result column="photo_url" property="photoUrl" />
+        <result column="resume_url" property="resumeUrl" />
+        <result column="first_social_date" property="firstSocialDate" />
+        <result column="social_no" property="socialNo" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="del_flag" property="delFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, gender, nation, birth_date, graduate_school, major, education, political_status, party_time, id_card, phone, email, address, practice_cert_no, qualification_get_date, business_specialty, is_partner, hire_date, lawyer_type, part_time_company, is_cpc_or_committee, award_record, punish_record, work_status, remark, photo_url, resume_url, first_social_date, social_no, create_time, update_time, del_flag
+    </sql>
+
+</mapper>

@@ -138,6 +138,7 @@ public class SysUserController {
         HttpSession session = request.getSession();
         //生成验证码
         String text = defaultKaptcha.createText();
+        System.out.println("验证码：" + text);
         //存放到session
         session.setAttribute("code", text);
         //生成图片,转换为base64

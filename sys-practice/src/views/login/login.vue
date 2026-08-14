@@ -9,7 +9,7 @@
         size="large"
     >
       <el-form-item>
-        <div class="logintitle">系统登录</div>
+        <div class="logintitle">东奥律所管理系统登录</div>
       </el-form-item>
       <el-form-item prop="username">
         <el-input

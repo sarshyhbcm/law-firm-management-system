@@ -11,7 +11,7 @@ import {ref, watch} from 'vue'
 import MenuLogo from "@/assets/MenuLogo.png";
 import {menuStore} from '@/stores/menu/index.ts'
 const store = menuStore()
-const title = ref('通用权限管理系统')
+const title = ref('东奥律所管理系统')
 //解决伸缩僵硬问题：延时
 const show = ref(true)
 watch(

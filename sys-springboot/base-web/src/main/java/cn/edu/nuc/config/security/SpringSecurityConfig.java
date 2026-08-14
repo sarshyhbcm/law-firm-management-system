@@ -1,9 +1,11 @@
 package cn.edu.nuc.config.security;
 
 import cn.edu.nuc.config.security.detailservice.CustomerUserDetailService;
+import cn.edu.nuc.config.security.filter.CheckTokenFilter;
 import cn.edu.nuc.config.security.handler.CustomAccessDeineHandler;
 import cn.edu.nuc.config.security.handler.LoginFailureHandler;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,6 +19,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
  * @Configuration: 表明SpringSecurityConfig类是一个配置类
@@ -33,6 +36,8 @@ public class SpringSecurityConfig {
     private LoginFailureHandler loginFailureHandler;
     @Autowired
     private CustomAccessDeineHandler customAccessDeineHandler;
+    @Autowired
+    private CheckTokenFilter checkTokenFilter;
 
 
     @Bean
@@ -42,7 +47,6 @@ public class SpringSecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // 临时跳过token校验，方便前端测试，不再注册CheckTokenFilter
         http
                 //解决跨域
                 .csrf(AbstractHttpConfigurer::disable)
@@ -54,11 +58,13 @@ public class SpringSecurityConfig {
                 .authorizeHttpRequests((authorized ) ->authorized
                         // 这里过滤一些 不需要token的接口地址
                         .requestMatchers("/api/sysUser/getImage", "/api/sysUser/login","/api/upload/uploadImage","/images/**").permitAll()
-                        // 临时全部放行，跳过鉴权，方便前端测试
-                        .anyRequest().permitAll()
+                        // 鉴权
+                        .anyRequest().authenticated()
                 )
                 //指定 登录鉴权时 查询用户信息的实现类
                 .userDetailsService(customerUserDetailService)
+                //token校验过滤器,放在UsernamePasswordAuthenticationFilter之前,解析token写入SecurityContext
+                .addFilterBefore(checkTokenFilter, UsernamePasswordAuthenticationFilter.class)
                 // 自定义异常处理
                 .exceptionHandling((exceptionHandling) -> exceptionHandling
                         .authenticationEntryPoint(loginFailureHandler) // 匿名处理
@@ -66,6 +72,18 @@ public class SpringSecurityConfig {
                 );
         // 构建过滤链并返回
         return http.build();
+    }
+
+    /**
+     * 禁用Spring Boot对Filter类型bean的自动Servlet注册,
+     * 否则CheckTokenFilter会被自动注册成Servlet过滤器(对所有请求生效),
+     * 与SecurityFilterChain中的addFilterBefore重复执行
+     */
+    @Bean
+    public FilterRegistrationBean<CheckTokenFilter> checkTokenFilterRegistration(CheckTokenFilter checkTokenFilter) {
+        FilterRegistrationBean<CheckTokenFilter> registration = new FilterRegistrationBean<>(checkTokenFilter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     //注入AuthenticationManager
