@@ -18,3 +18,8 @@ export const deleteApi = (id:number)=>{
 export const getListApi = (searchParam:LawyerParm) => {
     return http.get('/api/lawyer/getList',searchParam)
 }
+
+// 根据ID查询律师档案
+export const getLawyerApi = (id: string) => {
+    return http.get(`/api/lawyer/${id}`);
+}

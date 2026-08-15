@@ -99,4 +99,12 @@ public class LawyerController {
         return ResultUtils.success("查询成功",data);
     }
 
+    /**
+     * 根据ID查询律师档案
+     */
+    @GetMapping("/{id}")
+    public ResultVo getById(@PathVariable("id") Long id) {
+        return ResultUtils.success("查询成功", lawyerService.getById(id));
+    }
+
 }

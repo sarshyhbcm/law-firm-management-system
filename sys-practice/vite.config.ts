@@ -16,13 +16,17 @@ export default defineConfig({
 // 前端代理配置
         proxy: {
             '/api': {
-target: 'http://localhost:8089', //接口地址
+                target: 'http://localhost:8089', //接口地址
 // 使用EasyMock地址
 //                 target: 'https://mock.mengxuegu.com/mock/67dd0f4db3f51e45c0f7c458/template',
                 changeOrigin: true,
                 // 前端 axios baseURL 是 /api，接口路径也带 /api，实际会拼成 /api/api/xxx，
                 // 这里剥掉一层 /api 让后端收到 /api/xxx
                 rewrite: (path) => path.replace(/^\/api/, '')
+            },
+            '/images': {
+                target: 'http://localhost:8089',
+                changeOrigin: true,
             }
         },
     },

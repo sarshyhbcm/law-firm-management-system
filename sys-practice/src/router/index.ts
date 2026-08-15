@@ -20,6 +20,14 @@ export const constantRoutes: Array<RouteRecordRaw> = [
                     title: '首页',
                     icon: 'House'
                 }
+            },
+            {
+                path: '/lawyerDetail/:id',
+                component: () => import('@/views/lawyer/LawyerDetail.vue'),
+                name: 'lawyerDetail',
+                meta: {
+                    title: '律师档案详情'
+                }
             }
         ]
     }

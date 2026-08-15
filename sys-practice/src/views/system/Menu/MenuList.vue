@@ -27,10 +27,10 @@
           >目录</el-tag
           >
           <el-tag v-if="scope.row.type == '1'" type="success" size="default"
-          >目录</el-tag
+          >菜单</el-tag
           >
           <el-tag v-if="scope.row.type == '2'" type="primary" size="default"
-          >目录</el-tag
+          >按钮</el-tag
           >
         </template>
       </el-table-column>

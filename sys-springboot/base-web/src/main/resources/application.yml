@@ -1,3 +1,7 @@
 spring:
   profiles:
     active: test
+
+#文件上传保存目录（没有会自动创建，可以改成你自己的路径）
+file:
+  upload-dir: D:/upload
