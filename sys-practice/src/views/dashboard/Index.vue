@@ -3,25 +3,25 @@
     <!-- 关键数字 -->
     <el-row :gutter="20" type="flex" justify="center" style="margin-bottom: 30px">
       <el-col :span="6">
-        <div class="show-header" style="background: rgb(45, 183, 245)">
+        <div class="show-header" style="background: rgb(30, 79, 143)">
           <div class="show-num">{{ stat.lawyerCount ?? 0 }}</div>
           <div class="bottom-text">在职律师</div>
         </div>
       </el-col>
       <el-col :span="6">
-        <div class="show-header" style="background: rgb(237, 64, 20)">
+        <div class="show-header" style="background: rgb(44, 95, 158)">
           <div class="show-num">{{ stat.contractCount ?? 0 }}</div>
           <div class="bottom-text">在办合同</div>
         </div>
       </el-col>
       <el-col :span="6">
-        <div class="show-header" style="background: rgb(255, 153, 0)">
+        <div class="show-header" style="background: rgb(59, 112, 173)">
           <div class="show-num">{{ stat.pendingCount ?? 0 }}</div>
           <div class="bottom-text">待办审批</div>
         </div>
       </el-col>
       <el-col :span="6">
-        <div class="show-header" style="background: rgb(0, 192, 239)">
+        <div class="show-header" style="background: rgb(74, 128, 189)">
           <div class="show-num">{{ stat.monthInvoiceAmount ?? 0 }}</div>
           <div class="bottom-text">本月开票金额</div>
         </div>

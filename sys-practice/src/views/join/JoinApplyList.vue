@@ -35,7 +35,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="rejectReason" label="驳回原因" align="center" min-width="130" show-overflow-tooltip></el-table-column>
-      <el-table-column label="操作" align="center" width="240">
+      <el-table-column label="操作" align="center" width="280">
         <template #default="scope">
           <template v-if="scope.row.status != 2">
             <el-button type="primary" icon="Edit" size="small" @click="editBtn(scope.row)">编辑</el-button>

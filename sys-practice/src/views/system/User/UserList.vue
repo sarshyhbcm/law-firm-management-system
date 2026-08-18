@@ -48,12 +48,12 @@
       </el-table-column>
       <el-table-column prop="phone" label="电话" align="center"></el-table-column>
       <el-table-column prop="email" label="邮箱" align="center"></el-table-column>
-      <el-table-column align="center" width="220" label="操作">
+      <el-table-column align="center" width="280" label="操作">
         <template #default="scope">
           <el-button
               type="primary"
               icon="Edit"
-              size="default"
+              size="small"
               @click="editBtn(scope.row)"
           >编辑
           </el-button
@@ -61,13 +61,13 @@
           <el-button
               type="warning"
               icon="Setting"
-              size="default"
+              size="small"
               @click="resetPasswordBtn(scope.row.userId)"
           >重置密码</el-button>
           <el-button
               type="danger"
               icon="Delete"
-              size="default"
+              size="small"
               @click="deleteBtn(scope.row.userId)"
           >删除
           </el-button

@@ -65,16 +65,16 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column v-if="global.$hasPerm(['sys:lawyer:edit','sys:lawyer:delete'])" align="center" width="350"
+      <el-table-column v-if="global.$hasPerm(['sys:lawyer:edit','sys:lawyer:delete'])" align="center" width="280"
                        label="操作">
         <template #default="scope">
-          <el-button v-if="global.$hasPerm(['sys:lawyer:edit'])" type="primary" icon="Edit" size="default"
+          <el-button v-if="global.$hasPerm(['sys:lawyer:edit'])" type="primary" icon="Edit" size="small"
                      @click="editBtn(scope.row)">编辑
           </el-button>
-          <el-button v-if="global.$hasPerm(['sys:lawyer:record'])" type="success" icon="Setting" size="default"
+          <el-button v-if="global.$hasPerm(['sys:lawyer:record'])" type="success" icon="Setting" size="small"
                      @click="completeBtn(scope.row.id)">完善档案
           </el-button>
-          <el-button v-if="global.$hasPerm(['sys:lawyer:delete'])" type="danger" icon="Delete" size="default"
+          <el-button v-if="global.$hasPerm(['sys:lawyer:delete'])" type="danger" icon="Delete" size="small"
                      @click="deleteBtn(scope.row.id)">删除
           </el-button>
         </template>

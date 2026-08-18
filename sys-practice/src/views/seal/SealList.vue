@@ -25,7 +25,7 @@
         <template #default="scope">{{ lawyerNameMap[scope.row.lawyerId] || '-' }}</template>
       </el-table-column>
       <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-      <el-table-column label="操作" align="center" width="160">
+      <el-table-column label="操作" align="center" width="190">
         <template #default="scope">
           <el-button type="primary" icon="Edit" size="small" @click="editBtn(scope.row)">编辑</el-button>
           <el-button type="danger" icon="Delete" size="small" @click="deleteBtn(scope.row.id)">删除</el-button>

@@ -4,7 +4,7 @@
     <el-table :data="tableList" border stripe style="margin-top: 10px">
       <el-table-column prop="year" label="年度" align="center" width="120"></el-table-column>
       <el-table-column prop="configJson" label="列映射配置" align="center" show-overflow-tooltip></el-table-column>
-      <el-table-column label="操作" align="center" width="160">
+      <el-table-column label="操作" align="center" width="190">
         <template #default="scope">
           <el-button type="primary" icon="Edit" size="small" @click="editBtn(scope.row)">编辑</el-button>
           <el-button type="danger" icon="Delete" size="small" @click="deleteBtn(scope.row.id)">删除</el-button>
@@ -40,7 +40,7 @@ import {addConfigApi, deleteConfigApi, editConfigApi, getConfigListApi} from "@/
 
 const {global} = useInstance();
 const addForm = ref<FormInstance>();
-const dialog = reactive({title: '', visible: false, width: 620, height: 560});
+const dialog = reactive({title: '', visible: false, width: 560, height: 560});
 const onClose = () => { dialog.visible = false; };
 
 // 系统字段清单（和导入后端的 switch 字段名一致）

@@ -33,7 +33,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="180">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Edit" size="small" @click="editCertBtn(scope.row)">编辑</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteCertBtn(scope.row.id)">删除</el-button>
@@ -51,7 +51,7 @@
           <el-table-column prop="journalIssue" label="期刊期数" align="center" min-width="120"></el-table-column>
           <el-table-column prop="publisher" label="出版社" align="center" min-width="160"></el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="180">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Edit" size="small" @click="editAcademicBtn(scope.row)">编辑</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteAcademicBtn(scope.row.id)">删除</el-button>
@@ -68,7 +68,7 @@
           <el-table-column prop="startDate" label="开始日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="endDate" label="结束日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="180">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Edit" size="small" @click="editCounselBtn(scope.row)">编辑</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteCounselBtn(scope.row.id)">删除</el-button>
@@ -84,7 +84,7 @@
           <el-table-column prop="startDate" label="开始日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="endDate" label="结束日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="180">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Edit" size="small" @click="editDutyBtn(scope.row)">编辑</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteDutyBtn(scope.row.id)">删除</el-button>
@@ -116,7 +116,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="rejectReason" label="驳回原因" align="center" min-width="130" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="160">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <template v-if="scope.row.status != 2">
                 <el-button type="primary" icon="Edit" size="small" @click="editTransferBtn(scope.row)">编辑</el-button>
@@ -133,7 +133,7 @@
     <SysDialog :title="certDialog.title" :width="certDialog.width" :height="certDialog.height"
                :visible="certDialog.visible" @on-close="certOnClose" @on-confirm="certCommit">
       <template v-slot:content>
-        <el-form :model="certModel" ref="certForm" :rules="certRules" label-width="100px" size="default">
+        <el-form :model="certModel" ref="certForm" :rules="certRules" label-width="110px" size="default">
           <el-form-item prop="certName" label="证书名称：">
             <el-input v-model="certModel.certName" placeholder="如：法律职业资格证书"></el-input>
           </el-form-item>
@@ -297,7 +297,7 @@ const lawyer = reactive<any>({});
 
 // ============ 证书资质 ============
 const certList = ref<LawyerCertificate[]>([]);
-const certDialog = reactive({title: '', visible: false, width: 620, height: 320});
+const certDialog = reactive({title: '', visible: false, width: 560, height: 320});
 const certForm = ref<FormInstance>();
 const certModel = reactive({id: '', lawyerId: '', certName: '', fileUrl: '', remark: ''});
 // 本次编辑中的文件地址数组
@@ -409,7 +409,7 @@ const deleteCertBtn = async (id: number) => {
 
 // ============ 学术成果 ============
 const academicList = ref<LawyerAcademic[]>([]);
-const academicDialog = reactive({title: '', visible: false, width: 620, height: 360});
+const academicDialog = reactive({title: '', visible: false, width: 560, height: 360});
 const academicForm = ref<FormInstance>();
 const academicModel = reactive({id: '', lawyerId: '', paperTitle: '', publishDate: '', journalIssue: '', publisher: '', remark: ''});
 const academicTags = ref('0');
@@ -483,7 +483,7 @@ const deleteAcademicBtn = async (id: number) => {
 
 // ============ 常年法律顾问服务单位 ============
 const counselList = ref<LawyerCounsel[]>([]);
-const counselDialog = reactive({title: '', visible: false, width: 620, height: 320});
+const counselDialog = reactive({title: '', visible: false, width: 560, height: 320});
 const counselForm = ref<FormInstance>();
 const counselModel = reactive({id: '', lawyerId: '', unitName: '', startDate: '', endDate: '', remark: ''});
 const counselTags = ref('0');
@@ -556,7 +556,7 @@ const deleteCounselBtn = async (id: number) => {
 
 // ============ 社会职务 ============
 const dutyList = ref<LawyerSocialDuty[]>([]);
-const dutyDialog = reactive({title: '', visible: false, width: 620, height: 380});
+const dutyDialog = reactive({title: '', visible: false, width: 560, height: 380});
 const dutyForm = ref<FormInstance>();
 const dutyModel = reactive({id: '', lawyerId: '', orgName: '', dutyName: '', startDate: '', endDate: '', remark: ''});
 const dutyTags = ref('0');
@@ -629,7 +629,7 @@ const deleteDutyBtn = async (id: number) => {
 
 // ============ 转所记录 ============
 const transferList = ref<LawyerTransfer[]>([]);
-const transferDialog = reactive({title: '', visible: false, width: 620, height: 420});
+const transferDialog = reactive({title: '', visible: false, width: 560, height: 420});
 const transferForm = ref<FormInstance>();
 const transferModel = reactive({id: '', lawyerId: '', transferType: 1, oldOrg: '', newOrg: '', transferDate: '', approvalFileUrl: '', status: 1, rejectReason: '', remark: ''});
 const transferTags = ref('0');

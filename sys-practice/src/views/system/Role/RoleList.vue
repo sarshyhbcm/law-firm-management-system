@@ -20,26 +20,26 @@
     <el-table :height="tableHeight" :data="tableList" border stripe>
       <el-table-column prop="roleName" label="角色名称" align="center"></el-table-column>
       <el-table-column prop="remark" label="角色备注" align="center"></el-table-column>
-      <el-table-column label="操作" width="320" align="center">
+      <el-table-column label="操作" width="280" align="center">
         <template #default="scope">
           <el-button
               type="primary"
               icon="Edit"
-              size="default"
+              size="small"
               @click="editBtn(scope.row)"
           >编辑</el-button
           >
           <el-button
               type="success"
-              icon="Edit"
-              size="default"
+              icon="Share"
+              size="small"
               @click="assignBtn(scope.row)"
           >分配菜单</el-button
           >
           <el-button
               type="danger"
               icon="Delete"
-              size="default"
+              size="small"
               @click="deleteBtn(scope.row.roleId)"
           >删除</el-button
           >

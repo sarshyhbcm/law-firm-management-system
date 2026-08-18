@@ -39,13 +39,13 @@
       <el-table-column label="路由地址" prop="path"></el-table-column>
       <el-table-column label="组件路径" prop="url"></el-table-column>
       <el-table-column label="序号" prop="orderNum"></el-table-column>
-      <el-table-column  v-if="global.$hasPerm(['sys:menu:edit','sys:menu:delete'])" label="操作" align="center" width="220">
+      <el-table-column  v-if="global.$hasPerm(['sys:menu:edit','sys:menu:delete'])" label="操作" align="center" width="190">
         <template #default="scope">
           <el-button
               v-if="global.$hasPerm(['sys:menu:edit'])"
               type="primary"
               icon="Edit"
-              size="default"
+              size="small"
               @click="editBtn(scope.row)"
           >编辑</el-button
           >
@@ -53,7 +53,7 @@
               v-if="global.$hasPerm(['sys:menu:delete'])"
               type="danger"
               icon="Delete"
-              size="default"
+              size="small"
               @click="deleteBtn(scope.row.menuId)"
           >删除</el-button
           >

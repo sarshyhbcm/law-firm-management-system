@@ -40,9 +40,9 @@
           <el-tag v-else type="info">已收回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="220">
+      <el-table-column label="操作" align="center" width="340">
         <template #default="scope">
-          <el-button type="warning" icon="Tickets" size="small" @click="toReceiveBtn(scope.row.id)">补写领用登记</el-button>
+          <el-button type="warning" icon="Tickets" size="small" @click="toReceiveBtn(scope.row.id)">补领用</el-button>
           <el-button type="primary" icon="View" size="small" @click="detailBtn(scope.row.id)">详情</el-button>
           <el-button type="success" icon="Edit" size="small" @click="editBtn(scope.row)">编辑</el-button>
           <el-button type="danger" icon="Delete" size="small" @click="deleteBtn(scope.row.id)">删除</el-button>

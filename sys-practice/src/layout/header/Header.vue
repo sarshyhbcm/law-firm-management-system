@@ -5,7 +5,7 @@
       <BreadCrumb></BreadCrumb>
     </div>
     <div class="right">
-      <span style="padding-right: 15px;color: #FFF;">欢迎您,{{ name }}</span>
+      <span class="welcome-text">欢迎您，<b class="welcome-name">{{ name }}</b></span>
       <LoginOut></LoginOut>
     </div>
   </div>
@@ -45,6 +45,21 @@ nextTick(() => {
     display: flex;
     align-items: center;
   }
+}
+.welcome-text {
+  padding-right: 18px;
+  margin-right: 12px;
+  border-right: 1px solid #e3e9f2;
+  font-size: 14px;
+  color: var(--el-text-color-bred);
+  letter-spacing: 1px;
+}
+.welcome-name {
+  font-weight: 600;
+  background: linear-gradient(135deg, #1e4f8f, #2f6db4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 // :deep(.el-dropdown-link:focus){
 //     outline: none;

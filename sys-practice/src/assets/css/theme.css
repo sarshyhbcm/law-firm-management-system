@@ -209,14 +209,20 @@
     --el-header-height:60px;
     /* 头部背景色 */
     --el-color-myheader: white;
-    /* 按钮颜色 */
-    --el-color-primary: #42b983;
+    /* 按钮颜色（深蓝主色） */
+    --el-color-primary: #1e4f8f;
+    --el-color-primary-light-3: #4a6fa8;
+    --el-color-primary-light-5: #7c9ac4;
+    --el-color-primary-light-7: #adc0dd;
+    --el-color-primary-light-8: #c6d4e7;
+    --el-color-primary-light-9: #e8eef6;
+    --el-color-primary-dark-2: #183f72;
     /* 选项卡颜色 */
-    --el-color-mytab: #42b983;
+    --el-color-mytab: #1e4f8f;
     /* 伸缩图标颜色 */
     --el-color-collapse: #73767a;
     /* logo背景色 */
-    --el-color-mylogo: #000000;
+    --el-color-mylogo: #0f2542;
     /* 左侧菜单字体大小 */
     --el-mymenu-font: 16px;
     /* 菜单颜色 */
@@ -230,11 +236,11 @@
     /* 鼠标放上去，菜单颜色 */
     --el-color-mymenu-hover: #001528;
     /* 菜单点中文字的颜色 */
-    --el-color-active-menu: #1890ff;
+    --el-color-active-menu: #66b1ff;
     /* logo和右侧头部分割线 */
     --el-color-myheaderleft: white;
     /* 弹框头部背景色 */
-    --el-color-mydialog: #009688;
+    --el-color-mydialog: #1e4f8f;
     /* 面包屑导航分割线颜色 */
     --el-text-color-separator: #606266;
     /* 面包屑导字体颜色 */
@@ -291,4 +297,42 @@
     color: var(--el-button-text-color);
     background-color: var(--el-button-bg-color);
     border-color: var(--el-button-border-color);
+}
+
+/* ===== 全局统一规范 ===== */
+/* 表格表头统一 */
+.el-table th.el-table__cell {
+    background-color: #eef2f8;
+    color: #1f2d3d;
+    font-weight: 600;
+}
+
+/* 操作列按钮间距统一 */
+.el-table .el-button + .el-button {
+    margin-left: 6px;
+}
+
+/* 操作列按钮最小宽度统一：短按钮（编辑/删除）自动加宽，与长按钮视觉均衡 */
+.el-table .el-button {
+    min-width: 68px;
+}
+
+/* 搜索栏与表格间距统一 */
+.el-main > .el-form {
+    margin-bottom: 14px;
+}
+
+/* 分页与表格间距统一 */
+.el-pagination {
+    margin-top: 14px;
+}
+
+/* 卡片圆角统一 */
+.el-card {
+    border-radius: 8px;
+}
+
+/* 兜底：所有弹窗头部统一深蓝 */
+.el-dialog__header {
+    background-color: var(--el-color-primary) !important;
 }

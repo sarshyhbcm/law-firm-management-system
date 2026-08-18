@@ -39,7 +39,7 @@
           <el-table-column prop="feeTime" label="收费日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="invoiceNo" label="发票号" align="center" min-width="130"></el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="130" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="160">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Edit" size="small" @click="editFeeBtn(scope.row)">编辑</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteFeeBtn(scope.row.id)">删除</el-button>
@@ -96,7 +96,7 @@
     <SysDialog :title="feeDialog.title" :width="feeDialog.width" :height="feeDialog.height" :visible="feeDialog.visible"
                @on-close="feeOnClose" @on-confirm="feeCommit">
       <template v-slot:content>
-        <el-form :model="feeModel" ref="feeForm" :rules="feeRules" label-width="100px" size="default">
+        <el-form :model="feeModel" ref="feeForm" :rules="feeRules" label-width="110px" size="default">
           <el-form-item prop="feeType" label="收费类型：">
             <el-radio-group v-model="feeModel.feeType" disabled>
               <el-radio :label="1">开票</el-radio>

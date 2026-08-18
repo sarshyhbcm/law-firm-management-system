@@ -38,7 +38,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="directorFill" label="主任填写栏" align="center" min-width="120" show-overflow-tooltip></el-table-column>
-      <el-table-column label="操作" align="center" width="160">
+      <el-table-column label="操作" align="center" width="280">
         <template #default="scope">
           <el-button type="success" icon="Document" size="small" @click="toContractBtn(scope.row.id)">转正式合同</el-button>
           <el-button type="primary" icon="Edit" size="small" @click="editBtn(scope.row)">编辑</el-button>

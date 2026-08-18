@@ -20,7 +20,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="remark" label="备注" align="center" min-width="150" show-overflow-tooltip></el-table-column>
-      <el-table-column v-if="global.$hasPerm(['sys:transfer:audit'])" label="操作" align="center" width="180">
+      <el-table-column v-if="global.$hasPerm(['sys:transfer:audit'])" label="操作" align="center" width="190">
         <template #default="scope">
           <el-button type="success" icon="Check" size="small" @click="passBtn(scope.row)">通过</el-button>
           <el-button type="danger" icon="Close" size="small" @click="rejectBtn(scope.row)">驳回</el-button>
@@ -32,7 +32,7 @@
     <SysDialog title="驳回申请" :width="dialog.width" :height="dialog.height" :visible="dialog.visible"
                @on-close="onClose" @on-confirm="rejectCommit">
       <template v-slot:content>
-        <el-form :model="rejectModel" ref="rejectForm" :rules="rejectRules" label-width="100px">
+        <el-form :model="rejectModel" ref="rejectForm" :rules="rejectRules" label-width="110px">
           <el-form-item prop="rejectReason" label="驳回原因：">
             <el-input type="textarea" :rows="4" v-model="rejectModel.rejectReason" placeholder="请填写驳回原因"></el-input>
           </el-form-item>
@@ -53,7 +53,7 @@ import {getListApi} from "@/api/lawyer/index.ts";
 const {global} = useInstance();
 const tableList = ref<any[]>([]);
 
-const dialog = reactive({visible: false, width: 520, height: 220});
+const dialog = reactive({visible: false, width: 560, height: 220});
 const rejectForm = ref<FormInstance>();
 const rejectModel = reactive({id: '', rejectReason: ''});
 const rejectRules = reactive({

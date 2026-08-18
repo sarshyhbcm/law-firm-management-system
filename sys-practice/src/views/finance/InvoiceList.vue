@@ -47,7 +47,7 @@
               <el-tag v-else type="warning">未归档</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" align="center" width="200">
+          <el-table-column label="操作" align="center" width="190">
             <template #default="scope">
               <el-button type="primary" icon="Link" size="small" @click="archiveBtn(scope.row)">关联归档</el-button>
               <el-button type="danger" icon="Delete" size="small" @click="deleteBtn(scope.row.id)">删除</el-button>
@@ -89,7 +89,7 @@
     <SysDialog title="导入发票" :width="importDialog.width" :height="importDialog.height" :visible="importDialog.visible"
                @on-close="importOnClose" @on-confirm="doImport">
       <template v-slot:content>
-        <el-form label-width="100px" size="default">
+        <el-form label-width="110px" size="default">
           <el-form-item label="年度：">
             <el-input-number v-model="importYear" :min="2000" :max="2100" controls-position="right"></el-input-number>
           </el-form-item>
@@ -125,7 +125,7 @@
     <SysDialog title="关联归档" :width="archiveDialog.width" :height="archiveDialog.height" :visible="archiveDialog.visible"
                @on-close="archiveOnClose" @on-confirm="archiveCommit">
       <template v-slot:content>
-        <el-form :model="archiveModel" ref="archiveForm" label-width="100px" size="default">
+        <el-form :model="archiveModel" ref="archiveForm" label-width="110px" size="default">
           <el-form-item label="关联合同：">
             <el-select v-model="archiveModel.contractId" filterable style="width: 100%">
               <el-option v-for="item in contractOptions" :key="item.id" :value="item.id"
