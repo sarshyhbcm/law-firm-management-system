@@ -2,6 +2,16 @@
 
 基于 Spring Boot 3 + Vue 3 的律师事务所综合管理系统，覆盖律师档案、委托代理合同、财务管理、入所审批、用章管理等核心业务，包含 RBAC 权限体系与可视化统计报表。
 
+## 项目截图
+
+| 登录页（3D 粒子背景） | 首页驾驶舱 |
+|---|---|
+| ![登录页](docs/images/login.png) | ![首页驾驶舱](docs/images/dashboard.png) |
+
+| 律师档案列表 | 合同详情 |
+|---|---|
+| ![律师档案](docs/images/lawyer.png) | ![合同详情](docs/images/contract.png) |
+
 ## 技术栈
 
 | 端 | 技术 |
