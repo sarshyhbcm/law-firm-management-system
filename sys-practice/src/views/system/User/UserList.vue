@@ -296,7 +296,8 @@ const editBtn = async (row: User) => {
 //获取下拉数据
   await getSelect();
 //查询角色Id
-  await getRoleList(row.userId);
+  // 列表数据一定带 userId，这里明确告诉 TS 它不是 undefined
+  await getRoleList(row.userId as string);
 //显示弹框
   onShow();
   nextTick(() => {
@@ -342,7 +343,6 @@ const selected = (value: Array<string | number>) => {
 const commit = () => {
 //验证表单
   addForm.value?.validate(async (valid) => {
-    console.log(addModel)
     if (valid) {
       let res = null;
       if (tags.value == '0') {

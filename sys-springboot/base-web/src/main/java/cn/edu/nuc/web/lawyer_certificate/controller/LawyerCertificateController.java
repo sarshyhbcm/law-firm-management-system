@@ -2,7 +2,6 @@ package cn.edu.nuc.web.lawyer_certificate.controller;
 
 import cn.edu.nuc.utils.ResultUtils;
 import cn.edu.nuc.utils.ResultVo;
-import cn.edu.nuc.web.lawyer.service.LawyerService;
 import cn.edu.nuc.web.lawyer_certificate.entity.LawyerCertificate;
 import cn.edu.nuc.web.lawyer_certificate.service.LawyerCertificateService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -24,9 +23,6 @@ public class LawyerCertificateController {
     @Autowired
     private LawyerCertificateService lawyerCertificateService;
 
-    @Autowired
-    private LawyerService lawyerService;
-
     /**
      * 按律师ID查询证书列表（逻辑外键的核心用法）
      */
@@ -42,11 +38,11 @@ public class LawyerCertificateController {
     }
 
     /**
-     * 根据ID查询律师档案
+     * 根据ID查询证书
      */
     @GetMapping("/{id}")
     public ResultVo getById(@PathVariable("id") Long id) {
-        return ResultUtils.success("查询成功", lawyerService.getById(id));
+        return ResultUtils.success("查询成功", lawyerCertificateService.getById(id));
     }
 
     /**
@@ -75,10 +71,7 @@ public class LawyerCertificateController {
      */
     @DeleteMapping("/{id}")
     public ResultVo remove(@PathVariable("id") Long id) {
-        LawyerCertificate cert = new LawyerCertificate();
-        cert.setId(id);
-        cert.setDelFlag((byte) 1);
-        boolean flag = lawyerCertificateService.updateById(cert);
+        boolean flag = lawyerCertificateService.removeById(id);
         return flag ? ResultUtils.success("删除成功") : ResultUtils.error("删除失败");
     }
 }

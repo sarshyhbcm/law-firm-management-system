@@ -88,10 +88,7 @@ public class LawyerTransferController {
         if (db != null && db.getStatus() != null && db.getStatus() == 2) {
             return ResultUtils.error("已通过的申请不能删除");
         }
-        LawyerTransfer t = new LawyerTransfer();
-        t.setId(id);
-        t.setDelFlag((byte) 1);
-        boolean flag = lawyerTransferService.updateById(t);
+        boolean flag = lawyerTransferService.removeById(id);
         return flag ? ResultUtils.success("删除成功") : ResultUtils.error("删除失败");
     }
 

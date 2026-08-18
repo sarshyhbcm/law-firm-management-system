@@ -8,7 +8,7 @@
     <el-table :data="tableList" border stripe>
       <el-table-column prop="lawyerName" label="律师姓名" align="center" min-width="100"></el-table-column>
       <el-table-column label="转所类型" align="center" width="90">
-        <template #default="scope">{{ scope.row.transferType == 1 ? '转入' : '转出' }}</template>
+        <template #default="scope">{{ scope.row.transferType == 1 ? '转入' : (scope.row.transferType == 2 ? '转出' : '-') }}</template>
       </el-table-column>
       <el-table-column prop="oldOrg" label="原执业机构" align="center" min-width="150" show-overflow-tooltip></el-table-column>
       <el-table-column prop="newOrg" label="拟执业机构" align="center" min-width="150" show-overflow-tooltip></el-table-column>

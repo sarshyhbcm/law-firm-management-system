@@ -1,221 +1,193 @@
 <template>
-  <el-main :style="{ height: mianHeight + 'px' }">
-    <!-- 数量统计 -->
-    <el-row
-        :gutter="20"
-        type="flex"
-        justify="center"
-        style="margin-bottom: 40px"
-    >
+  <el-main :style="{ height: mainHeight + 'px' }">
+    <!-- 关键数字 -->
+    <el-row :gutter="20" type="flex" justify="center" style="margin-bottom: 30px">
       <el-col :span="6">
         <div class="show-header" style="background: rgb(45, 183, 245)">
-          <div class="show-num">0</div>
-          <div class="bottom-text">律师总数</div>
+          <div class="show-num">{{ stat.lawyerCount ?? 0 }}</div>
+          <div class="bottom-text">在职律师</div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="show-header" style="background: rgb(237, 64, 20)">
-          <div class="show-num">0</div>
-          <div class="bottom-text">案件总数</div>
-        </div>
-      </el-col>
-      <el-col :span="6">
-        <div class="show-header">
-          <div class="show-num">0</div>
-          <div class="bottom-text">物资种类</div>
+          <div class="show-num">{{ stat.contractCount ?? 0 }}</div>
+          <div class="bottom-text">在办合同</div>
         </div>
       </el-col>
       <el-col :span="6">
         <div class="show-header" style="background: rgb(255, 153, 0)">
-          <div class="show-num">0</div>
-          <div class="bottom-text">订单总数</div>
+          <div class="show-num">{{ stat.pendingCount ?? 0 }}</div>
+          <div class="bottom-text">待办审批</div>
+        </div>
+      </el-col>
+      <el-col :span="6">
+        <div class="show-header" style="background: rgb(0, 192, 239)">
+          <div class="show-num">{{ stat.monthInvoiceAmount ?? 0 }}</div>
+          <div class="bottom-text">本月开票金额</div>
         </div>
       </el-col>
     </el-row>
+
+    <!-- 业务分布图表 -->
     <div style="display: flex;">
       <el-card style="flex: 1;">
         <template #header>
-          <div class="card-header">
-            <span style="color: #000000; font-weight: 600; margin-bottom: 10px">订单统计</span>
-          </div>
+          <span style="font-weight: 600">案件类型分布</span>
         </template>
-        <div ref="myChart" :style="{ width: '400px', height: '300px' }"></div>
+        <div ref="caseChartRef" style="width: 100%; height: 300px"></div>
       </el-card>
-      <el-card style="margin-left: 20px;flex: 1;">
+      <el-card style="margin-left: 20px; flex: 1;">
         <template #header>
-          <div class="card-header">
-            <span style="color: #000000; font-weight: 600; margin-bottom: 10px">热门商品</span>
-          </div>
+          <span style="font-weight: 600">开票 / 收据金额占比</span>
         </template>
-        <div ref="myChart1" :style="{ width: '400px', height: '300px' }"></div>
+        <div ref="feeChartRef" style="width: 100%; height: 300px"></div>
       </el-card>
-      <el-card style="margin-left: 20px;flex: 1;">
+      <el-card style="margin-left: 20px; flex: 1;">
         <template #header>
-          <div class="card-header">
-            <span style="color: #000000; font-weight: 600; margin-bottom: 10px">最受欢迎律师</span>
-          </div>
+          <span style="font-weight: 600">律师收费 TOP5</span>
         </template>
-        <div ref="myChart2" :style="{ width: '400px', height: '300px' }"></div>
+        <div ref="topChartRef" style="width: 100%; height: 300px"></div>
       </el-card>
     </div>
-    <el-card class="box-card" style="margin-top: 30px">
-      <div slot="header" class="clearfix">
-        <span style="color: #000000; font-weight: 600; margin-bottom: 10px"
-        >公告列表</span
-        >
-        <el-divider></el-divider>
-      </div>
-      <div class="text item">
-        <span style="font-weight: 600; font-size: 14px">放假通知</span
-        ><span style="margin-left: 30px; font-size: 14px"
-      >放假时间为 2025-04-04放到 2025-04-06，大家关好门窗。</span
-      >
-        <el-divider></el-divider>
-      </div>
-      <div class="text item">
-        <span style="font-weight: 600; font-size: 14px">放假通知</span
-        ><span style="margin-left: 30px; font-size: 14px"
-      >放假时间为 2025-04-04放到 2025-04-06，大家关好门窗。</span
-      >
-        <el-divider></el-divider>
-      </div>
-      <div class="text item">
-        <span style="font-weight: 600; font-size: 14px">放假通知</span
-        ><span style="margin-left: 30px; font-size: 14px"
-      >放假时间为 2025-04-04放到 2025-04-06，大家关好门窗。</span
-      >
-        <el-divider></el-divider>
-      </div>
+
+    <!-- 待办事项 -->
+    <el-card style="margin-top: 20px">
+      <template #header>
+        <span style="font-weight: 600">待办事项</span>
+      </template>
+      <el-row :gutter="20">
+        <el-col :span="6">
+          <div class="todo-item" @click="router.push('/transferAudit')">
+            <span>待审核转所申请</span>
+            <el-tag type="warning">{{ todos.pendingTransfer ?? 0 }} 条</el-tag>
+          </div>
+        </el-col>
+        <el-col :span="6">
+          <div class="todo-item" @click="router.push('/joinAudit')">
+            <span>待确认入所申请</span>
+            <el-tag type="warning">{{ todos.pendingJoin ?? 0 }} 条</el-tag>
+          </div>
+        </el-col>
+        <el-col :span="6">
+          <div class="todo-item" @click="router.push('/invoiceList')">
+            <span>未归档发票</span>
+            <el-tag type="danger">{{ todos.unarchivedInvoice ?? 0 }} 张</el-tag>
+          </div>
+        </el-col>
+        <el-col :span="6">
+          <div class="todo-item" @click="router.push('/contractList')">
+            <span>在用合同</span>
+            <el-tag type="primary">{{ todos.activeContract ?? 0 }} 份</el-tag>
+          </div>
+        </el-col>
+      </el-row>
     </el-card>
   </el-main>
 </template>
-<script setup lang='ts'>
-import { ref, nextTick, onMounted, reactive } from 'vue'
-import useInstance from '@/hooks/useInstance';
-const mianHeight = ref(0)
-const { global } = useInstance()
-const myChart = ref<HTMLElement>();
-const myChart1 = ref<HTMLElement>();
-const myChart2 = ref<HTMLElement>();
 
-//柱状图
-const charts1 = () => {
-  //初始化echarts
-  const echartInstance = global.$echarts.init(myChart.value);
-  //配置项
-  let option = reactive({
-    xAxis: {
-      type: 'category',
-      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [120, 200, 150, 80, 70, 110, 130],
-        type: 'bar'
-      }
-    ]
-  });
-  //通过axios发送请求，获取数据，设置到上面的option的x轴和y轴的数据里面即可
-  echartInstance.setOption(option)
-}
-//饼图
-const charts2 = () => {
-  const myChart = global.$echarts.init(myChart1.value);
-  let option = reactive({
-    title: {
-      subtext: 'Fake Data',
-      left: 'center'
-    },
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left'
-    },
-    series: [
-      {
-        name: 'Access From',
+<script setup lang="ts">
+import {nextTick, onMounted, reactive, ref} from "vue";
+import {useRouter} from "vue-router";
+import useInstance from "@/hooks/useInstance";
+import {getDashboardStatApi} from "@/api/dashboard/index.ts";
+import {getListApi} from "@/api/lawyer/index.ts";
+
+const {global} = useInstance();
+const router = useRouter();
+const mainHeight = ref(0);
+
+// 聚合数据
+const stat = reactive<any>({});
+const todos = reactive<any>({});
+
+// 图表容器
+const caseChartRef = ref<HTMLElement>();
+const feeChartRef = ref<HTMLElement>();
+const topChartRef = ref<HTMLElement>();
+let caseChart: any = null;
+let feeChart: any = null;
+let topChart: any = null;
+
+// 律师姓名映射（TOP5 用）
+const lawyerNameMap = ref<Record<string, string>>({});
+
+const loadData = async () => {
+  // 律师姓名映射
+  const lawyerRes = await getListApi({name: '', currentPage: 1, pageSize: 100});
+  if (lawyerRes && lawyerRes.code == 200) {
+    const map: Record<string, string> = {};
+    lawyerRes.data.records.forEach((item: any) => { map[item.id] = item.name; });
+    lawyerNameMap.value = map;
+  }
+
+  const res = await getDashboardStatApi();
+  if (res && res.code == 200) {
+    Object.assign(stat, res.data);
+    Object.assign(todos, res.data.todos || {});
+    renderCharts(res.data);
+  }
+};
+
+const renderCharts = (data: any) => {
+  nextTick(() => {
+    // 案件类型分布（柱状图）
+    const caseData = data.caseSummary || [];
+    if (!caseChart) {
+      caseChart = global.$echarts.init(caseChartRef.value);
+    }
+    caseChart.setOption({
+      tooltip: {},
+      xAxis: {type: 'category', data: caseData.map((i: any) => i.contract_type || '未填')},
+      yAxis: {type: 'value'},
+      series: [{type: 'bar', data: caseData.map((i: any) => i.cnt), barWidth: 40}],
+    });
+
+    // 开票/收据占比（饼图）
+    const feeData = data.feeTypeSummary || [];
+    const feeMap: Record<string, number> = {};
+    feeData.forEach((i: any) => {
+      const name = i.fee_type == 1 ? '开票' : (i.fee_type == 2 ? '收据' : '其他');
+      feeMap[name] = (feeMap[name] || 0) + Number(i.total);
+    });
+    if (!feeChart) {
+      feeChart = global.$echarts.init(feeChartRef.value);
+    }
+    feeChart.setOption({
+      tooltip: {trigger: 'item'},
+      legend: {orient: 'vertical', left: 'left'},
+      series: [{
         type: 'pie',
-        radius: '50%',
-        data: [
-          { value: 1048, name: 'Search Engine' },
-          { value: 735, name: 'Direct' },
-          { value: 580, name: 'Email' },
-          { value: 484, name: 'Union Ads' },
-          { value: 300, name: 'Video Ads' }
-        ],
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        }
-      }
-    ]
+        radius: '55%',
+        data: Object.keys(feeMap).map((name) => ({name, value: feeMap[name]})),
+      }],
+    });
+
+    // 律师收费 TOP5（横向柱状图）
+    const topData = data.lawyerTop || [];
+    if (!topChart) {
+      topChart = global.$echarts.init(topChartRef.value);
+    }
+    topChart.setOption({
+      tooltip: {},
+      xAxis: {type: 'value'},
+      yAxis: {
+        type: 'category',
+        data: topData.map((i: any) => lawyerNameMap.value[i.lawyer_id] || '未分配'),
+      },
+      series: [{type: 'bar', data: topData.map((i: any) => i.total), barWidth: 20}],
+    });
   });
-  //通过axios发送请求，获取数据，设置到上面的option的x轴和y轴的数据里面即可
-  myChart.setOption(option)
-}
-//环图
-const charts3 = () => {
-  const myChart = global.$echarts.init(myChart2.value);
-  let option = reactive({
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      top: '5%',
-      left: 'center'
-    },
-    series: [
-      {
-        name: 'Access From',
-        type: 'pie',
-        radius: ['40%', '70%'],
-        avoidLabelOverlap: false,
-        label: {
-          show: false,
-          position: 'center'
-        },
-        emphasis: {
-          label: {
-            show: true,
-            fontSize: '40',
-            fontWeight: 'bold'
-          }
-        },
-        labelLine: {
-          show: false
-        },
-        data: [
-          { value: 1048, name: 'Search Engine' },
-          { value: 735, name: 'Direct' },
-          { value: 580, name: 'Email' },
-          { value: 484, name: 'Union Ads' },
-          { value: 300, name: 'Video Ads' }
-        ]
-      }
-    ]
-  });
-  //通过axios发送请求，获取数据，设置到上面的option的x轴和y轴的数据里面即可
-  myChart.setOption(option)
-}
+};
 
 onMounted(() => {
-  charts1();
-  charts2();
-  charts3();
+  loadData();
   nextTick(() => {
-    mianHeight.value = window.innerHeight - 100
-  })
-})
+    mainHeight.value = window.innerHeight - 100;
+  });
+});
 </script>
-<style scoped lang='scss'>
+
+<style scoped lang="scss">
 .bottom-text {
   bottom: 0;
   width: 100%;
@@ -226,6 +198,7 @@ onMounted(() => {
   position: absolute;
   font-weight: 600;
 }
+
 .show-header {
   background: #00c0ef;
   color: #fff;
@@ -233,9 +206,26 @@ onMounted(() => {
   border-radius: 5px;
   position: relative;
 }
+
 .show-num {
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 600;
-  padding: 5px;
+  padding: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e8eaec;
+  border-radius: 5px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.todo-item:hover {
+  border-color: #009688;
+  color: #009688;
 }
 </style>

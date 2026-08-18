@@ -28,6 +28,14 @@ export const constantRoutes: Array<RouteRecordRaw> = [
                 meta: {
                     title: '律师档案详情'
                 }
+            },
+            {
+                path: '/contractDetail/:id',
+                component: () => import('@/views/contract/ContractDetail.vue'),
+                name: 'contractDetail',
+                meta: {
+                    title: '合同详情'
+                }
             }
         ]
     }

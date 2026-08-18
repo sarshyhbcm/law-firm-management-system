@@ -97,7 +97,7 @@
         <el-link type="primary" :href="'/template/律师转出申请表.docx'" target="_blank" style="margin-left: 10px">下载审批表模板</el-link>
         <el-table :data="transferList" border stripe style="margin-top: 10px">
           <el-table-column label="转所类型" align="center" width="90">
-            <template #default="scope">{{ scope.row.transferType == 1 ? '转入' : '转出' }}</template>
+            <template #default="scope">{{ scope.row.transferType == 1 ? '转入' : (scope.row.transferType == 2 ? '转出' : '-') }}</template>
           </el-table-column>
           <el-table-column prop="oldOrg" label="原执业机构" align="center" min-width="150" show-overflow-tooltip></el-table-column>
           <el-table-column prop="newOrg" label="拟执业机构" align="center" min-width="150" show-overflow-tooltip></el-table-column>

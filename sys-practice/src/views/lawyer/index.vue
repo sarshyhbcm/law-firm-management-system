@@ -23,7 +23,8 @@
       <el-table-column prop="gender" label="性别" align="center" min-width="60">
         <template #default="scope">
           <el-tag v-if="scope.row.gender == 1" type="primary" size="default" effect="dark">男</el-tag>
-          <el-tag v-if="scope.row.gender == 0" type="danger" size="default" effect="dark">女</el-tag>
+          <el-tag v-else-if="scope.row.gender == 0" type="danger" size="default" effect="dark">女</el-tag>
+          <span v-else>-</span>
         </template>
       </el-table-column>
       <!-- 新增：民族 -->
@@ -41,7 +42,7 @@
       <el-table-column prop="practiceCertNo" label="执业证号" align="center" min-width="130"></el-table-column>
       <el-table-column prop="lawyerType" label="律师类型" align="center" min-width="90">
         <template #default="scope">
-          {{ scope.row.lawyerType === 1 ? '专职律师' : '兼职律师' }}
+          {{ scope.row.lawyerType === 1 ? '专职律师' : (scope.row.lawyerType === 2 ? '兼职律师' : '-') }}
         </template>
       </el-table-column>
       <el-table-column prop="phone" label="手机号码" align="center" min-width="120"></el-table-column>
@@ -60,7 +61,8 @@
       <el-table-column prop="workStatus" label="在职状态" align="center" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.workStatus == 1" type="primary" size="default" effect="dark">在职</el-tag>
-          <el-tag v-if="scope.row.workStatus == 0" type="danger" size="default" effect="dark">离职</el-tag>
+          <el-tag v-else-if="scope.row.workStatus == 0" type="danger" size="default" effect="dark">离职</el-tag>
+          <span v-else>-</span>
         </template>
       </el-table-column>
       <el-table-column v-if="global.$hasPerm(['sys:lawyer:edit','sys:lawyer:delete'])" align="center" width="350"

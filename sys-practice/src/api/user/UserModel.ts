@@ -1,6 +1,6 @@
 //定义用户数据类型
 export type User = {
-    userId: string,
+    userId?: string,
     username: string,
     password: string,
     phone: string,

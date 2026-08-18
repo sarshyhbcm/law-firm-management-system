@@ -5,6 +5,16 @@ import cn.edu.nuc.utils.ResultVo;
 import cn.edu.nuc.web.lawyer.entity.Lawyer;
 import cn.edu.nuc.web.lawyer.entity.LawyerParam;
 import cn.edu.nuc.web.lawyer.service.LawyerService;
+import cn.edu.nuc.web.lawyer_academic.entity.LawyerAcademic;
+import cn.edu.nuc.web.lawyer_academic.service.LawyerAcademicService;
+import cn.edu.nuc.web.lawyer_certificate.entity.LawyerCertificate;
+import cn.edu.nuc.web.lawyer_certificate.service.LawyerCertificateService;
+import cn.edu.nuc.web.lawyer_counsel.entity.LawyerCounsel;
+import cn.edu.nuc.web.lawyer_counsel.service.LawyerCounselService;
+import cn.edu.nuc.web.lawyer_social_duty.entity.LawyerSocialDuty;
+import cn.edu.nuc.web.lawyer_social_duty.service.LawyerSocialDutyService;
+import cn.edu.nuc.web.lawyer_transfer.entity.LawyerTransfer;
+import cn.edu.nuc.web.lawyer_transfer.service.LawyerTransferService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +36,21 @@ import java.util.Date;
 public class LawyerController {
     @Autowired
     private LawyerService lawyerService;
+
+    @Autowired
+    private LawyerCertificateService lawyerCertificateService;
+
+    @Autowired
+    private LawyerAcademicService lawyerAcademicService;
+
+    @Autowired
+    private LawyerCounselService lawyerCounselService;
+
+    @Autowired
+    private LawyerSocialDutyService lawyerSocialDutyService;
+
+    @Autowired
+    private LawyerTransferService lawyerTransferService;
 
     /**
      * 新增律师档案信息
@@ -71,13 +96,18 @@ public class LawyerController {
         if(id == null){
             return ResultUtils.error("没有传入id");
         }
-        // 物理删除
-//        boolean flag = lawyerService.removeById(id);
-        // 逻辑删除
-        Lawyer lawyer = new Lawyer();
-        lawyer.setId(id);
-        lawyer.setDelFlag((byte) 1);
-        boolean flag = lawyerService.updateById(lawyer);
+        // 物理删除律师档案，并级联删除其子表数据
+        lawyerCertificateService.remove(new LambdaQueryWrapper<LawyerCertificate>()
+                .eq(LawyerCertificate::getLawyerId, id));
+        lawyerAcademicService.remove(new LambdaQueryWrapper<LawyerAcademic>()
+                .eq(LawyerAcademic::getLawyerId, id));
+        lawyerCounselService.remove(new LambdaQueryWrapper<LawyerCounsel>()
+                .eq(LawyerCounsel::getLawyerId, id));
+        lawyerSocialDutyService.remove(new LambdaQueryWrapper<LawyerSocialDuty>()
+                .eq(LawyerSocialDuty::getLawyerId, id));
+        lawyerTransferService.remove(new LambdaQueryWrapper<LawyerTransfer>()
+                .eq(LawyerTransfer::getLawyerId, id));
+        boolean flag = lawyerService.removeById(id);
         if(flag){
             return ResultUtils.success("删除成功");
         }else{
@@ -95,6 +125,7 @@ public class LawyerController {
         if(lawyerParam.getName() != null && !lawyerParam.getName().isEmpty()){
             wrapper.like(Lawyer::getName,lawyerParam.getName());
         }
+        wrapper.orderByDesc(Lawyer::getCreateTime);
         Page<Lawyer> data = lawyerService.page(page, wrapper);
         return ResultUtils.success("查询成功",data);
     }

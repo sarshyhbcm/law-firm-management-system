@@ -61,10 +61,7 @@ public class LawyerCounselController {
      */
     @DeleteMapping("/{id}")
     public ResultVo remove(@PathVariable("id") Long id) {
-        LawyerCounsel counsel = new LawyerCounsel();
-        counsel.setId(id);
-        counsel.setDelFlag((byte) 1);
-        boolean flag = lawyerCounselService.updateById(counsel);
+        boolean flag = lawyerCounselService.removeById(id);
         return flag ? ResultUtils.success("删除成功") : ResultUtils.error("删除失败");
     }
 }
