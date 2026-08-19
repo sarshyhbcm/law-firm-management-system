@@ -5,3 +5,4 @@ dist/
 *.iml
 *.log
 .DS_Store
+application-alipay-local.yml

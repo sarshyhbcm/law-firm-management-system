@@ -28,10 +28,31 @@
       <el-table-column label="承办律师" align="center" min-width="90">
         <template #default="scope">{{ lawyerNameMap[scope.row.lawyerId] || '-' }}</template>
       </el-table-column>
-      <el-table-column prop="contractAmount" label="合同金额" align="center" min-width="100"></el-table-column>
-      <el-table-column prop="manageFee" label="管理费" align="center" min-width="90"></el-table-column>
-      <el-table-column prop="invoiceAmount" label="开票累计" align="center" min-width="90"></el-table-column>
-      <el-table-column prop="receiptAmount" label="收据累计" align="center" min-width="90"></el-table-column>
+      <el-table-column label="合同金额" align="center" min-width="100">
+        <template #default="scope">{{ formatMoney(scope.row.contractAmount) }}</template>
+      </el-table-column>
+      <el-table-column label="管理费" align="center" min-width="90">
+        <template #default="scope">{{ formatMoney(scope.row.manageFee) }}</template>
+      </el-table-column>
+      <el-table-column label="开票累计" align="center" min-width="90">
+        <template #default="scope">{{ formatMoney(scope.row.invoiceAmount) }}</template>
+      </el-table-column>
+      <el-table-column label="收据累计" align="center" min-width="90">
+        <template #default="scope">{{ formatMoney(scope.row.receiptAmount) }}</template>
+      </el-table-column>
+      <el-table-column label="应收金额" align="center" min-width="100">
+        <template #default="scope">
+          {{ formatMoney((Number(scope.row.contractAmount || 0) + Number(scope.row.manageFee || 0))) }}
+        </template>
+      </el-table-column>
+      <el-table-column label="已收金额" align="center" min-width="90">
+        <template #default="scope">{{ formatMoney(scope.row.paidAmount) }}</template>
+      </el-table-column>
+      <el-table-column label="待收金额" align="center" min-width="100">
+        <template #default="scope">
+          {{ formatMoney((Number(scope.row.contractAmount || 0) + Number(scope.row.manageFee || 0)) - Number(scope.row.paidAmount || 0)) }}
+        </template>
+      </el-table-column>
       <el-table-column label="状态" align="center" width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.status == 1" type="primary">在用</el-tag>
@@ -171,6 +192,11 @@ import {toReceiveApi} from "@/api/contractReceive/index.ts";
 
 const {global} = useInstance();
 const router = useRouter();
+
+// 金额统一显示两位小数
+const formatMoney = (value: any): string => {
+  return Number(value || 0).toFixed(2);
+};
 
 const addForm = ref<FormInstance>();
 const dialog = reactive({title: '', visible: false, width: 720, height: 560});

@@ -63,6 +63,18 @@ public class ContractFee extends Model<ContractFee> {
     @TableField("del_flag")
     private Byte delFlag;
 
+    @Schema(description = "支付状态 0未支付 1已支付 2已退款")
+    @TableField("pay_status")
+    private String payStatus;
+
+    @Schema(description = "支付宝交易号")
+    @TableField("pay_trade_no")
+    private String payTradeNo;
+
+    @Schema(description = "支付时间")
+    @TableField("pay_time")
+    private String payTime;
+
     @Override
     public Serializable pkVal() {
         return this.id;

@@ -13,12 +13,17 @@ import cn.edu.nuc.web.contract_retrieve.service.ContractRetrieveService;
 import cn.edu.nuc.web.contract_terminate.entity.ContractTerminate;
 import cn.edu.nuc.web.contract_terminate.service.ContractTerminateService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/contract")
@@ -62,6 +67,23 @@ public class ContractController {
         }
         wrapper.orderByDesc(Contract::getCreateTime);
         Page<Contract> data = contractService.page(page, wrapper);
+        // 批量汇总每个合同的已收金额（只统计已支付的收费记录）
+        List<Long> contractIds = data.getRecords().stream()
+                .map(Contract::getId)
+                .collect(Collectors.toList());
+        if (!contractIds.isEmpty()) {
+            QueryWrapper<ContractFee> feeWrapper = new QueryWrapper<>();
+            feeWrapper.select("contract_id", "IFNULL(SUM(amount), 0) AS paidAmount")
+                    .in("contract_id", contractIds)
+                    .eq("pay_status", "1")
+                    .eq("del_flag", 0)
+                    .groupBy("contract_id");
+            List<Map<String, Object>> feeMaps = contractFeeService.listMaps(feeWrapper);
+            Map<Long, BigDecimal> paidMap = feeMaps.stream().collect(Collectors.toMap(
+                    m -> ((Number) m.get("contract_id")).longValue(),
+                    m -> new BigDecimal(m.get("paidAmount").toString())));
+            data.getRecords().forEach(c -> c.setPaidAmount(paidMap.getOrDefault(c.getId(), BigDecimal.ZERO)));
+        }
         return ResultUtils.success("查询成功", data);
     }
 

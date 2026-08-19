@@ -57,7 +57,9 @@ public class SpringSecurityConfig {
                 // 鉴权白名单, 配置绕过鉴权的接口
                 .authorizeHttpRequests((authorized ) ->authorized
                         // 这里过滤一些 不需要token的接口地址
-                        .requestMatchers("/api/sysUser/getImage", "/api/sysUser/login","/api/upload/uploadImage","/images/**").permitAll()
+                        .requestMatchers("/api/sysUser/getImage", "/api/sysUser/login",
+                                "/api/upload/uploadImage", "/images/**",
+                                "/alipay/pay", "/alipay/notify").permitAll()
                         // 鉴权
                         .anyRequest().authenticated()
                 )

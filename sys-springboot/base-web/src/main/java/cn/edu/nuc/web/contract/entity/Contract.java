@@ -99,6 +99,10 @@ public class Contract extends Model<Contract> {
     @TableField("del_flag")
     private Byte delFlag;
 
+    @Schema(description = "已收金额（只统计已支付的收费记录，非表字段）")
+    @TableField(exist = false)
+    private java.math.BigDecimal paidAmount;
+
     @Override
     public Serializable pkVal() {
         return this.id;

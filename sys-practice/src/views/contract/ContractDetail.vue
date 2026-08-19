@@ -39,10 +39,18 @@
           <el-table-column prop="feeTime" label="收费日期" align="center" min-width="110"></el-table-column>
           <el-table-column prop="invoiceNo" label="发票号" align="center" min-width="130"></el-table-column>
           <el-table-column prop="remark" label="备注" align="center" min-width="130" show-overflow-tooltip></el-table-column>
-          <el-table-column label="操作" align="center" width="190">
+          <el-table-column label="支付状态" align="center" width="90">
             <template #default="scope">
-              <el-button type="primary" icon="Edit" size="small" @click="editFeeBtn(scope.row)">编辑</el-button>
-              <el-button type="danger" icon="Delete" size="small" @click="deleteFeeBtn(scope.row.id)">删除</el-button>
+              <el-tag v-if="scope.row.payStatus == '1'" type="success" size="small">已支付</el-tag>
+              <el-tag v-else-if="scope.row.payStatus == '2'" type="info" size="small">已退款</el-tag>
+              <el-tag v-else type="danger" size="small">未支付</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" align="center" width="280">
+            <template #default="scope">
+              <el-button v-if="scope.row.payStatus == '0'" type="success" icon="Money" size="small" @click="payFeeBtn(scope.row)">收款</el-button>
+              <el-button v-if="scope.row.payStatus == '0'" type="primary" icon="Edit" size="small" @click="editFeeBtn(scope.row)">编辑</el-button>
+              <el-button v-if="scope.row.payStatus == '0'" type="danger" icon="Delete" size="small" @click="deleteFeeBtn(scope.row.id)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -296,6 +304,11 @@ const feeCommit = () => {
       await getContract();
     }
   });
+};
+
+// 收款：新窗口打开支付宝支付页
+const payFeeBtn = (row: any) => {
+  window.open('http://localhost:8089/alipay/pay?feeId=' + row.id);
 };
 
 const deleteFeeBtn = async (id: string | number) => {
